@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "jwh.prices",
+  "name": "Prices",
+  "version": "1.1.0",
+  "author": "jwh",
+  "description": "Ticker showing BTC, XMR, gold (XAU), silver (XAG), SPY, and NASDAQ prices with live line charts and a mempool.space-style popup for Bitcoin and Monero.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Widget.qml" },
+  "barWidget": {
+    "displayName": "Prices",
+    "description": "BTC / XMR / XAU / XAG / SPY / NASDAQ price ticker with charts & mempool popup",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "currency": "usd",
+      "refreshSeconds": 900,
+      "showSymbol": false,
+      "btcApiUrl": "https://mempool.space",
+      "xmrNodeUrl": "https://node.sethforprivacy.com"
+    },
+    "schema": [
+      { "key": "currency", "type": "string", "label": "Fiat currency (CoinGecko code, e.g. usd, eur, gbp)" },
+      { "key": "refreshSeconds", "type": "int", "label": "Refresh interval (seconds)" },
+      { "key": "showSymbol", "type": "bool", "label": "Show ticker code next to price" },
+      { "key": "btcApiUrl", "type": "string", "label": "Bitcoin mempool.space API base URL" },
+      { "key": "xmrNodeUrl", "type": "string", "label": "Monero public daemon RPC URL" }
+    ]
+  }
+}
